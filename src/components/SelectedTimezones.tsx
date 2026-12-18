@@ -10,7 +10,7 @@ import { cn } from "~/utils/cn";
 import TimeSelectionOverlay from "./TimeSelectionOverlay";
 import { useAtom } from "jotai";
 import { readWriteSelectedDateAtom } from "~/atoms/date";
-import { readWriteUrlTimezonesNameAtom } from "~/atoms/hash-url";
+import { setUrlAndSavedTimezonesAtom } from "~/atoms/hash-url";
 import { getDifferenceHoursFromHome, getTimeDials } from "~/utils/timezones";
 import { dialColorWithLocalStorageAtom } from "~/atoms/dial-colors-model";
 import { shouldDisabledFeaturesAtom } from "~/atoms/selected-timezones";
@@ -18,7 +18,7 @@ import { shouldDisabledFeaturesAtom } from "~/atoms/selected-timezones";
 export default function SelectedTimezones() {
   const [selectedTimezones, setSelectedTimezones] = useSelectedTimezones();
   const [dialColor] = useAtom(dialColorWithLocalStorageAtom);
-  const [, setUrlTimezonesName] = useAtom(readWriteUrlTimezonesNameAtom);
+  const [, setUrlAndSavedTimezones] = useAtom(setUrlAndSavedTimezonesAtom);
   const [, setSelectedDate] = useAtom(readWriteSelectedDateAtom);
   const [shouldDisabledDrag] = useAtom(shouldDisabledFeaturesAtom);
 
@@ -65,7 +65,7 @@ export default function SelectedTimezones() {
       destination.index
     );
     const timezonesName = tzs.map((i) => i.name);
-    setUrlTimezonesName(timezonesName);
+    setUrlAndSavedTimezones(timezonesName);
 
     const home = tzs[0];
     setSelectedTimezones(tzs);
