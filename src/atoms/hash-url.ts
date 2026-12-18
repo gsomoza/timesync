@@ -1,8 +1,16 @@
 import { atom } from "jotai";
 import { atomWithHash } from "jotai-location";
+import { atomWithStorage } from "jotai/utils";
 import { getLocalTime } from "~/utils/timezones";
 
 const urlTimezoneNamesAtom = atomWithHash<string[]>("timezones", []);
+
+export const savedTimezonesWithLocalStorageAtom = atomWithStorage<string[]>(
+  "savedTimezones",
+  [],
+  undefined,
+  { getOnInit: true }
+);
 
 export const readWriteUrlTimezonesNameAtom = atom(
   (get) => {
@@ -22,17 +30,11 @@ export const readWriteUrlTimezonesNameAtom = atom(
   }
 );
 
-export const deleteUrlTimezoneNameAtom = atom(
+export const setUrlAndSavedTimezonesAtom = atom(
   null,
-  (get, set, timezoneName: string) => {
-    const timezoneNames = get(urlTimezoneNamesAtom);
-
-    if (timezoneNames.length) {
-      const idx = timezoneNames.findIndex((tn) => tn === timezoneName);
-      timezoneNames.splice(idx, 1);
-
-      set(urlTimezoneNamesAtom, timezoneNames);
-    }
+  (_, set, timezoneNames: string[]) => {
+    set(readWriteUrlTimezonesNameAtom, timezoneNames);
+    set(savedTimezonesWithLocalStorageAtom, timezoneNames);
   }
 );
 
