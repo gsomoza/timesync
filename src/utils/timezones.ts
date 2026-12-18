@@ -155,19 +155,15 @@ export function getTimeDials(
 ): ITimeDial[] {
   const hours = arrayRange(0, 23);
 
-  let td = [] as ITimeDial[];
-  if (isHome || !homeSelectedTimezone) {
-    // home
-    td = createHomeTimeDials(hours, dialColor, timezone);
-  } else {
-    // children
-    td = createChildsTimeDials(
-      hours,
-      dialColor,
-      timezone,
-      homeSelectedTimezone
-    );
-  }
+  const td =
+    isHome || !homeSelectedTimezone
+      ? createHomeTimeDials(hours, dialColor, timezone)
+      : createChildsTimeDials(
+          hours,
+          dialColor,
+          timezone,
+          homeSelectedTimezone
+        );
 
   return td;
 }

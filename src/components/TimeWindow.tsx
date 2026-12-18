@@ -127,9 +127,11 @@ export default function TimeWindow({
 
   function stopTimeWindow() {
     setIsStopTimeWindow(!isStopTimeWindow);
-    frameWidth === DEFAULT_WINDOW_WIDTH
-      ? setFrameWidth(frameWidth / 2)
-      : setFrameWidth(DEFAULT_WINDOW_WIDTH);
+    if (frameWidth === DEFAULT_WINDOW_WIDTH) {
+      setFrameWidth(frameWidth / 2);
+    } else {
+      setFrameWidth(DEFAULT_WINDOW_WIDTH);
+    }
     setIsBlockClicked(false);
 
     const startIndex = getIndexOfLeftTimeDial();
@@ -217,7 +219,11 @@ export default function TimeWindow({
   function handleMouseMoveOnTimeWindow(e: React.MouseEvent) {
     const timeWindowX = timeWindowDivRef.current?.getBoundingClientRect().x!;
     const dX = e.clientX - timeWindowX;
-    dX <= 17 ? setSidesOfTimeWindow("left") : setSidesOfTimeWindow("right");
+    if (dX <= 17) {
+      setSidesOfTimeWindow("left");
+    } else {
+      setSidesOfTimeWindow("right");
+    }
   }
 
   return (
