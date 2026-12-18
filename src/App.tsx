@@ -23,29 +23,30 @@ function App() {
   );
   const [savedTimezones] = useAtom(savedTimezonesWithLocalStorageAtom);
 
-  // Check once on mount if URL has timezones parameter
   useEffect(() => {
-    const hasUrlTimezones = window.location.hash.includes("timezones=");
-    
+    syncUrlToSelectedTimezones(urlTimezonesName);
+
+    if (urlTimezonesName.length > 0) {
+      return;
+    }
+
     const timeoutId = setTimeout(() => {
-      if (!urlTimezonesName.length && !hasUrlTimezones) {
-        // No URL timezones - check if there are saved timezones in local storage
-        if (savedTimezones.length > 0) {
-          // Load from local storage and update URL
-          setUrlTimezonesName(savedTimezones);
-        } else {
-          // Fall back to current user timezone
-          setUrlTimezonesName(getCurrentUserTimezoneName());
-        }
+      if (savedTimezones.length > 0) {
+        // Load from local storage and update URL
+        setUrlTimezonesName(savedTimezones);
+      } else {
+        // Fall back to current user timezone
+        setUrlTimezonesName(getCurrentUserTimezoneName());
       }
     }, 500);
 
     return () => clearTimeout(timeoutId);
-  }, []); // Empty dependency array - run only once on mount
-
-  useEffect(() => {
-    syncUrlToSelectedTimezones(urlTimezonesName);
-  }, [urlTimezonesName]);
+  }, [
+    urlTimezonesName,
+    savedTimezones,
+    setUrlTimezonesName,
+    syncUrlToSelectedTimezones,
+  ]);
 
   function resetStatesOnOuterClick(e: MouseEvent) {
     if (
